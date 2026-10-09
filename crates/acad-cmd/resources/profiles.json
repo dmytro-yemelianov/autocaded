@@ -1,9 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "profiles": [
     {
       "id": "frozen",
       "palette": "pc16",
+      "menu_cursor": "none",
       "title_key": "profile.frozen.title",
       "badge_key": "profile.frozen.badge",
       "status_key": "profile.frozen.status",
@@ -13,10 +14,11 @@
     {
       "id": "modern",
       "palette": "aci256",
+      "menu_cursor": "outline",
       "title_key": "profile.modern.title",
       "badge_key": "profile.modern.badge",
       "status_key": "profile.modern.status",
-      "source": "db6480f:web/index.html:mode-select/applyMode; presentation palette preset only",
+      "source": "db6480f:web/index.html:mode-select/applyMode; outline menu cursor inspired by P-CAD PC-CARDS User's Manual Sep86 p.2-10 (docs/presentation-profiles.md)",
       "tone": "red"
     }
   ]

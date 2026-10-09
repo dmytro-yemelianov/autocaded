@@ -253,6 +253,8 @@ impl ApplicationHandler<ApiEvent> for WindowApp {
                         return;
                     }
                 };
+                window
+                    .set_cursor_visible(!self.session.menu_cursor_visible(size.width, size.height));
                 for diagnostic in frame.diagnostics {
                     if self.reported.insert(diagnostic.clone()) {
                         eprintln!("render: {diagnostic}");

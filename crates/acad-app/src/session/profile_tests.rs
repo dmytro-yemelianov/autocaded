@@ -2,6 +2,105 @@ use super::*;
 use acad_cmd::{messages::Locale, profiles::ProfileId};
 
 #[test]
+fn menu_cursor_tracks_clickable_rows_without_changing_drawing_or_input() {
+    let mut s = Session {
+        menu: Some(acad_cmd::menu::parse_menu(b"[< GO >];\nLINE\nCIRCLE\n*POINT\n").unwrap()),
+        ..Session::default()
+    };
+    s.apply_profile(ProfileId::Modern);
+    s.command("LINE").unwrap();
+    s.set_input("1,2".into());
+    let before = acad_dxf::try_write(s.drawing()).unwrap();
+    let prompt = s.prompt().to_owned();
+    let dirty = s.is_dirty();
+    for (width, height) in [(640, 480), (320, 240)] {
+        for page in 0..2 {
+            s.menu_page = page;
+            s.cursor(None);
+            let baseline = s.frame(width, height).unwrap().pixels;
+            for row in 0..4 {
+                s.cursor(Some((f64::from(width - 8), (row * 16 + 8) as f64)));
+                let active = page == 0 || row >= 2;
+                assert_eq!(s.menu_cursor_visible(width, height), active);
+                let frame = s.frame(width, height).unwrap().pixels;
+                if active {
+                    let (x, y, w, h) = s.menu_cursor_rect(width, height).unwrap();
+                    assert_eq!(y, row * 16);
+                    assert_eq!(h, 16);
+                    assert_ne!(frame, baseline);
+                    for (index, (&pixel, &old)) in frame.iter().zip(&baseline).enumerate() {
+                        let px = index % width as usize;
+                        let py = index / width as usize;
+                        let edge = px >= x
+                            && px < x + w
+                            && py >= y
+                            && py < y + h
+                            && (px == x || px == x + w - 1 || py == y || py == y + h - 1);
+                        if edge {
+                            assert_eq!(pixel, 0x0055_ffff);
+                        } else {
+                            assert_eq!(pixel, old, "hover changed a pixel outside the outline");
+                        }
+                    }
+                } else {
+                    assert_eq!(frame, baseline);
+                }
+            }
+            for cursor in [
+                None,
+                Some((0.0, 0.0)),
+                Some((639.0, 479.0)),
+                Some((f64::NAN, 8.0)),
+            ] {
+                s.cursor(cursor);
+                assert!(!s.menu_cursor_visible(width, height));
+            }
+            s.cursor(None);
+            assert_eq!(s.frame(width, height).unwrap().pixels, baseline);
+        }
+    }
+    assert_eq!(acad_dxf::try_write(s.drawing()).unwrap(), before);
+    assert_eq!(s.prompt(), prompt);
+    assert_eq!(s.input(), "1,2");
+    assert_eq!(s.is_dirty(), dirty);
+}
+
+#[test]
+fn menu_cursor_obeys_profile_and_current_page_after_clicks() {
+    let mut s = Session {
+        menu: Some(acad_cmd::menu::parse_menu(b"[< GO >];\nLINE\nCIRCLE\n*POINT\n").unwrap()),
+        ..Session::default()
+    };
+    s.cursor(Some((630.0, 24.0)));
+    let frozen = s.frame(640, 480).unwrap().pixels;
+    assert!(!s.menu_cursor_visible(640, 480));
+    s.apply_profile(ProfileId::Modern);
+    s.set_palette(acad_model::Palette::Pc16);
+    assert!(s.menu_cursor_visible(640, 480));
+    assert_ne!(s.frame(640, 480).unwrap().pixels, frozen);
+    s.apply_profile(ProfileId::Frozen);
+    assert_eq!(s.frame(640, 480).unwrap().pixels, frozen);
+    s.apply_profile(ProfileId::Modern);
+    s.click(630.0, 56.0, 640, 480).unwrap(); // NEXT
+    assert_eq!(s.menu_page, 1);
+    assert!(s.menu_cursor_visible(640, 480));
+    s.cursor(Some((630.0, 24.0))); // blank row on this page
+    assert!(!s.menu_cursor_visible(640, 480));
+    s.click(630.0, 40.0, 640, 480).unwrap(); // POINT
+    assert_ne!(s.prompt(), "Command: ");
+    assert!(s.drawing().items.is_empty());
+    s.unload_menu();
+    assert!(!s.menu_cursor_visible(640, 480));
+    s.menu = Some(acad_cmd::menu::parse_menu(b"[< GO >];\n\nLINE\n").unwrap());
+    s.cursor(Some((630.0, 24.0))); // explicit separator in the menu file
+    assert!(!s.menu_cursor_visible(640, 480));
+    let mut main = Session::main_menu(&[]);
+    main.apply_profile(ProfileId::Modern);
+    main.cursor(Some((630.0, 24.0)));
+    assert!(!main.menu_cursor_visible(640, 480));
+}
+
+#[test]
 fn switching_is_presentation_only_and_rejection_is_atomic() {
     let mut s = Session::default();
     assert_eq!(s.profile(), ProfileId::Frozen);

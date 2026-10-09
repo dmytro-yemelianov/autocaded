@@ -235,6 +235,15 @@ impl AutoCadSession {
         self.session.cursor(Some((x, y)));
     }
 
+    pub fn clear_cursor(&mut self) {
+        self.session.cursor(None);
+    }
+
+    /// The shared renderer owns the menu hit test and cursor policy.
+    pub fn menu_cursor_visible(&self, width: u32, height: u32) -> bool {
+        self.session.menu_cursor_visible(width, height)
+    }
+
     /// Drag the drawing by a physical pixel displacement while idle.
     pub fn pan(&mut self, dx: f64, dy: f64, width: u32, height: u32) -> Result<bool, JsValue> {
         self.session

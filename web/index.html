@@ -559,6 +559,7 @@
         const rgba = cad.render_rgba(canvas.width, canvas.height);
         const pixels = new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, rgba.byteLength);
         ctx.putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
+        canvas.style.cursor = cad.menu_cursor_visible(canvas.width, canvas.height) ? 'none' : 'crosshair';
       } catch (err) {
         console.error('render error:', err);
       }

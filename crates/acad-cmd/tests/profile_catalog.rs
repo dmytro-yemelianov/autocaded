@@ -6,7 +6,7 @@ mod messages;
 mod profiles;
 use acad_cmd::{
     messages::{text, Locale},
-    profiles::{ProfileId, PROFILES},
+    profiles::{MenuCursor, ProfileId, PROFILES},
 };
 use serde_json::{json, Value};
 fn accepted(input: &str) -> bool {
@@ -17,6 +17,11 @@ fn accepted(input: &str) -> bool {
 fn canonical_profiles_resolve_exact_english_and_ukrainian() {
     assert!(accepted(acad_cmd::profiles::CATALOG_JSON));
     assert_eq!(PROFILES.len(), 2);
+    assert_eq!(ProfileId::Frozen.definition().menu_cursor, MenuCursor::None);
+    assert_eq!(
+        ProfileId::Modern.definition().menu_cursor,
+        MenuCursor::Outline
+    );
     for (id, palette, title, badge, status) in [
         (
             "frozen",
@@ -49,8 +54,8 @@ fn rejects_unknown_duplicate_missing_and_invalid_profile_data() {
     let original = acad_cmd::profiles::CATALOG_JSON;
     for (from, to) in [
         (
-            "\"schema_version\": 1",
-            "\"schema_version\": 1, \"schema_version\": 1",
+            "\"schema_version\": 2",
+            "\"schema_version\": 2, \"schema_version\": 2",
         ),
         (
             "\"id\": \"frozen\"",
@@ -59,6 +64,10 @@ fn rejects_unknown_duplicate_missing_and_invalid_profile_data() {
         (
             "\"palette\": \"pc16\"",
             "\"palette\": \"pc16\", \"palette\": \"aci256\"",
+        ),
+        (
+            "\"menu_cursor\": \"none\"",
+            "\"menu_cursor\": \"none\", \"menu_cursor\": \"outline\"",
         ),
         (
             "\"title_key\": \"profile.frozen.title\"",
@@ -71,7 +80,8 @@ fn rejects_unknown_duplicate_missing_and_invalid_profile_data() {
     }
     let original: Value = serde_json::from_str(original).unwrap();
     for (pointer, value) in [
-        ("/schema_version", json!(2)),
+        ("/schema_version", json!(1)),
+        ("/profiles/0/menu_cursor", json!("glow")),
         ("/profiles/0/id", json!("future")),
         ("/profiles/1/id", json!("frozen")),
         ("/profiles/0/palette", json!("rgb")),
@@ -88,6 +98,7 @@ fn rejects_unknown_duplicate_missing_and_invalid_profile_data() {
     for field in [
         "id",
         "palette",
+        "menu_cursor",
         "tone",
         "title_key",
         "badge_key",

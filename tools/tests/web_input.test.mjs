@@ -28,7 +28,7 @@ function setup(state = {}) {
   const calls = [];
   const cadState = { command_idle: true, prompt: 'Command', input: '', report_visible: false, sketch_active: false, ...state };
   const cad = { get_state_json: () => JSON.stringify(cadState) };
-  for (const method of ['press', 'release', 'motion', 'cursor', 'pan']) {
+  for (const method of ['press', 'release', 'motion', 'cursor', 'clear_cursor', 'pan']) {
     cad[method] = (...args) => calls.push([method, ...args]);
   }
   installCanvasInput(canvas, { session: () => cad, redraw() {},
@@ -103,7 +103,7 @@ test('sketch drags start at the initial contact and lift on cancellation', () =>
   canvas.emit('pointermove', { clientX: 110 });
   canvas.emit('pointercancel', { clientX: 110 });
   assert.deepEqual(calls, [['press', 200, 200, 800, 600], ['motion', 220, 200, 800, 600],
-    ['cursor', 220, 200], ['release', 220, 200, 800, 600]]);
+    ['cursor', 220, 200], ['release', 220, 200, 800, 600], ['clear_cursor']]);
 });
 
 test('a second finger lifts an existing sketch drag and suppresses subsequent points', () => {
@@ -120,10 +120,19 @@ test('cancelled taps place no point and the next tap works', () => {
   const { canvas, calls } = setup({ command_idle: false, prompt: 'LINE: start point' });
   canvas.emit('pointerdown');
   canvas.emit('pointercancel');
-  assert.deepEqual(calls, []);
+  assert.deepEqual(calls, [['clear_cursor']]);
+  calls.length = 0;
   canvas.emit('pointerdown');
   canvas.emit('pointerup');
   assert.deepEqual(calls.map(([method]) => method), ['press', 'release']);
+});
+
+test('leaving the canvas clears the menu cursor without submitting input', () => {
+  const { canvas, calls } = setup({ command_idle: false, input: '1,2' });
+  canvas.emit('pointermove', { pointerType: 'mouse' });
+  calls.length = 0;
+  canvas.emit('pointerleave', { pointerType: 'mouse' });
+  assert.deepEqual(calls, [['clear_cursor']]);
 });
 
 test('modal keys stop before CAD handlers, and Escape closes without cancelling CAD', () => {
