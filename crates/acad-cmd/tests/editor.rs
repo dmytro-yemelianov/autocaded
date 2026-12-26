@@ -782,8 +782,8 @@ fn hatch_lists_patterns_and_creates_clipped_line_pattern_blocks() {
     let Effect::Report(patterns) = editor.submit("?").unwrap() else {
         panic!("HATCH ? should show its pattern list");
     };
-    assert!(patterns.contains("LINE            - Parallel horizontal lines"));
-    assert!(patterns.contains("ZIGZAG          - Staircase effect"));
+    assert!(patterns.contains("LINE            - Level lines"));
+    assert!(patterns.contains("ZIGZAG          - Stair steps"));
     assert_eq!(editor.prompt(), "Command");
 
     editor.submit("HATCH").unwrap();

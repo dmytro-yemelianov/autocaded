@@ -496,8 +496,8 @@ decompiler output. Each claim in
 original export, a CGA frame comparison, a retained HLP page, or Rust tests.
 
 **Corpus bytes stay out of git and releases**, with one exception:
-`assets/acad.pat` holds the original hatch pattern definitions, which HATCH
-needs to reproduce AutoCAD 1.4 drawings. Otherwise only `corpus/manifest.toml`
+`assets/acad.pat` keeps the names and numbers of the original hatch patterns,
+which HATCH needs to reproduce AutoCAD 1.4 drawings; its descriptions are ours. Otherwise only `corpus/manifest.toml`
 is committed. Release archives contain the binaries, README and LICENSE; the wasm
 archive and the public site carry AutoCADED's own font, menu and drawings
 ([`demo/`](demo/README.md)), which the page fetches at runtime through

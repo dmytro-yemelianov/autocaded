@@ -280,8 +280,9 @@ fn pattern_row(line: &str) -> Result<HatchFamily, String> {
     })
 }
 
-/// The default built-in ACAD.PAT pattern library transcribed from the original
-/// 1983 AutoCAD 1.4 System disk, embedded as a fallback when no external file is provided.
+/// The built-in pattern library, used when no external file is provided. Names
+/// and numbers are those of AutoCAD 1.4's ACAD.PAT, so hatches match the
+/// original; the descriptions are AutoCADED's own.
 pub const DEFAULT_ACAD_PAT: &[u8] = include_bytes!("../../../assets/acad.pat");
 
 pub(crate) fn pattern_families(pattern: &str) -> Result<Vec<HatchFamily>, String> {
