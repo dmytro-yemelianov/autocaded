@@ -16,6 +16,15 @@ impl Session {
     pub fn is_dirty(&self) -> bool {
         self.document.dirty(self.drawing())
     }
+    /// Whether opening another drawing would lose more than the current view.
+    pub fn has_unsaved_edits(&self) -> bool {
+        self.document.edited(self.drawing())
+    }
+    /// The host stored the current drawing itself (a browser download), so it
+    /// becomes the baseline for unsaved changes.
+    pub fn mark_saved(&mut self) {
+        self.document.rebase(self.editor.drawing());
+    }
 
     /// A drawing dropped on the window (native policy): opens it like API
     /// `open`, keeping the script clock, Main Menu policy, palette and font

@@ -75,6 +75,15 @@ impl Document {
     pub fn dirty(&self, drawing: &Drawing) -> bool {
         self.saved != *drawing
     }
+    pub fn rebase(&mut self, drawing: &Drawing) {
+        self.saved = drawing.clone();
+    }
+    /// Like `dirty`, but a changed view alone (ZOOM, PAN) does not count.
+    pub fn edited(&self, drawing: &Drawing) -> bool {
+        let mut header = drawing.header.clone();
+        header.view = self.saved.header.view;
+        self.saved.items != drawing.items || self.saved.header != header
+    }
 }
 
 /// What a WBLOCK output name refers to before the block name prompt

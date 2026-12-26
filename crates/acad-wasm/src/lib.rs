@@ -335,6 +335,17 @@ impl AutoCadSession {
             .map_err(|e| JsValue::from_str(&e))
     }
 
+    /// Whether opening another drawing would lose edits; the view alone
+    /// does not count, since the page fits each drawing it opens.
+    pub fn has_unsaved_edits(&self) -> bool {
+        self.session.has_unsaved_edits()
+    }
+
+    /// The page stored the current drawing as DWG or DXF.
+    pub fn mark_saved(&mut self) {
+        self.session.mark_saved();
+    }
+
     /// Get detailed session state as JSON string.
     pub fn get_state_json(&self) -> String {
         let d = self.session.drawing();
