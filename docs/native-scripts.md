@@ -3,7 +3,7 @@
 This note is the contract for task Q (command script execution). It separates
 three kinds of evidence from the native policy:
 
-- **HLP**: retained `ACAD.HLP` (`crates/acad-cmd/resources/acad.hlp`) lines
+- **HLP**: retained `ACAD.HLP` (`corpus/System/ACAD.HLP`) lines
   190-198 (DELAY) and 537-541 (RESUME). They establish purpose only: DELAY is
   "used in command scripts to allow the display to be viewed before the next
   command is automatically issued", "the larger the number, the longer the

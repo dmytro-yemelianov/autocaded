@@ -438,6 +438,9 @@ impl Session {
                 self.menu_page,
                 &layout,
             );
+            if let Some(rect) = self.menu_cursor_rect(width, height) {
+                menu_panel::draw_cursor(&mut pixels, width, canvas_height, rect);
+            }
         }
         // Last on the canvas so neither the menu panel nor the crosshair can
         // hide that this frame is incomplete.

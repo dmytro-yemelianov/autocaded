@@ -3,7 +3,7 @@
 Ledger row K (`docs/superpowers/plans/2026-10-04-agentic-contracts.md`). The
 previous native editor accepted a positive record increment and then refused
 with "SKETCH requires a digitizer input device". `ACAD.HLP` lines 566–581
-(`crates/acad-cmd/resources/acad.hlp`) say SKETCH "requires a pointing device
+(`corpus/System/ACAD.HLP`) say SKETCH "requires a pointing device
 such as a digitizing tablet, mouse, or light pen", so a mouse is a documented
 input device and the refusal was not a completed command.
 

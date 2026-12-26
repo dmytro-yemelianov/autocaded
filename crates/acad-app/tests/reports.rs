@@ -30,7 +30,7 @@ fn complete_reports_wrap_scroll_reopen_and_leave_drawing_and_undo_intact() {
     }
     let before = s.drawing().clone();
     let text = s.report_text().unwrap().to_owned();
-    assert!(s.report_visible() && text.ends_with("Reference:  Section 4.3 of User Guide.\n"));
+    assert!(s.report_visible() && text.ends_with("See also: PAN, LIMITS\n"));
     let first = s.frame(640, 240).unwrap().pixels;
     navigate(&mut s, "page_down");
     let state = api::state(&s);

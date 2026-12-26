@@ -64,10 +64,9 @@ controls are Rust interface policies; original screen/layout parity remains open
 ## Recognized command slice: HELP, FILES, MENU, DIM, HATCH, SKETCH
 
 The newly recognized command slice has different levels of coverage. `?` shows
-the recovered command list; HELP now returns retained ACAD.HLP pages for all
-57 dispatcher names, including aliases. The text is embedded in the binary;
-only LINE has a retained original help-screen comparison. The pages describe
-original options, some of which are still unimplemented. LINE now supports C
+the recovered command list; HELP returns AutoCADED's own page for each of the
+57 dispatcher names, including aliases. The text is embedded in the binary and
+describes what this editor does, not the original's help file. LINE now supports C
 to close a sequence at its exact first vertex. See the
 [command implementation audit](native-command-matrix.md) for per-command
 behavior, missing options and evidence. `FILES` enters the File Utility

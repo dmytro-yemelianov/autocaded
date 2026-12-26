@@ -25,10 +25,17 @@ fn nums<const N: usize>(rec: &Record, row: usize) -> Result<[f64; N], DxfError> 
     }
     let mut out = [0.0f64; N];
     for (i, t) in parts.iter().enumerate() {
-        out[i] = t.trim().parse::<f64>().map_err(|_| DxfError::BadNumber {
-            row: rec.rows[row].clone(),
-            line: rec.line,
-        })?;
+        // Rust also parses `nan` and `inf`, and overflows to infinity. No
+        // drawing field can hold them, and DWG refuses them on both sides.
+        out[i] = t
+            .trim()
+            .parse::<f64>()
+            .ok()
+            .filter(|value| value.is_finite())
+            .ok_or_else(|| DxfError::BadNumber {
+                row: rec.rows[row].clone(),
+                line: rec.line,
+            })?;
     }
     Ok(out)
 }
@@ -180,7 +187,14 @@ pub fn parse(bytes: &[u8]) -> Result<Drawing, DxfError> {
                 continue;
             }
             "LAYER" => {
-                header.current_layer = nums::<1>(rec, 0)?[0] as u8;
+                let value = nums::<1>(rec, 0)?[0];
+                if value.fract() != 0.0 || !(0.0..LAYER_SLOTS as f64).contains(&value) {
+                    return Err(DxfError::BadNumber {
+                        row: rec.rows[0].clone(),
+                        line: rec.line,
+                    });
+                }
+                header.current_layer = value as u8;
                 continue;
             }
             "LAYERC" => {
@@ -466,6 +480,38 @@ pub fn parse(bytes: &[u8]) -> Result<Drawing, DxfError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nonfinite_numbers_are_rejected_in_every_record() {
+        for text in [
+            "LINE,1\r\nnan,0,1,1\r\n",
+            "LINE,1\r\n0,-inf,1,1\r\n",
+            "CIRCLE,1\r\n0,0,1e999\r\n",
+            "EXTENTS,1\r\n0,infinity,0,1\r\n",
+            "TXTSIZE,1\r\nNaN\r\n",
+        ] {
+            assert!(
+                matches!(parse(text.as_bytes()), Err(DxfError::BadNumber { .. })),
+                "{text:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn current_layer_must_be_a_whole_layer_index() {
+        for bad in ["-1", "128", "300", "1.5"] {
+            let text = format!("LAYER,1\r\n{bad}\r\n");
+            assert!(
+                matches!(parse(text.as_bytes()), Err(DxfError::BadNumber { .. })),
+                "{bad}"
+            );
+        }
+        for (good, layer) in [("0", 0), ("127", 127)] {
+            let text = format!("LAYER,1\r\n{good}\r\n");
+            assert_eq!(parse(text.as_bytes()).unwrap().header.current_layer, layer);
+        }
+    }
+
     use acad_model::{Entity, Item, Point};
 
     fn with_header(body: &str) -> Vec<u8> {

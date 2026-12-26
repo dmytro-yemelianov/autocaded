@@ -108,7 +108,7 @@ fn discovery_metadata_matches_json_and_retained_evidence() {
         .collect();
     assert_eq!(RETAINED.split_whitespace().count(), 57);
     assert_eq!(retained.len(), 54);
-    let help: BTreeSet<_> = include_str!("../resources/acad.hlp")
+    let help: BTreeSet<_> = include_str!("../resources/help.txt")
         .lines()
         .filter_map(|line| line.strip_prefix('\\'))
         .collect();

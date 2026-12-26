@@ -392,7 +392,7 @@ fn api_closes_lines_hatches_them_and_returns_complete_help_and_status_reports() 
     assert!(api::state(&s)["report"]
         .as_str()
         .unwrap()
-        .contains("Outermost area only"));
+        .contains("fill only the outermost ring"));
     command(&mut s, "STATUS");
     let state = api::state(&s);
     assert!(state["report"]
@@ -414,7 +414,7 @@ fn api_closes_lines_hatches_them_and_returns_complete_help_and_status_reports() 
     assert!(api::state(&s)["report"]
         .as_str()
         .unwrap()
-        .contains("Set arrow size"));
+        .contains("change the arrow size"));
     assert_eq!(s.prompt(), "Command");
 }
 

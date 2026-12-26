@@ -1,6 +1,12 @@
 //! Shared presentation presets. Profile identity and current palette are independent.
 use crate::messages::MessageId;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MenuCursor {
+    None,
+    Outline,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub enum BadgeTone {
     Green,
@@ -19,6 +25,7 @@ pub struct ProfileDef {
     pub id: ProfileId,
     pub stable_id: &'static str,
     pub palette: acad_model::Palette,
+    pub menu_cursor: MenuCursor,
     pub tone: BadgeTone,
     pub title: MessageId,
     pub badge: MessageId,

@@ -46,7 +46,7 @@ pub struct CommandDef {
     pub category: CommandCategory,
     pub availability: CommandAvailability,
     pub lineage: CommandLineage,
-    /// Exact backslash-delimited label in the retained `acad.hlp`, if present.
+    /// Exact backslash-delimited label in `resources/help.txt`, if present.
     pub help_topic: Option<&'static str>,
     /// Snapshot of the implementation from which these facts were extracted.
     pub source: &'static str,

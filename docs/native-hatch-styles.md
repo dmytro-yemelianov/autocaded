@@ -3,7 +3,7 @@
 Status: HLP contract plus Rust geometry policy. No retained original export
 exercises a style suffix, so none of this is measured original parity.
 
-## Evidence (acad.hlp lines 308-329)
+## Evidence (corpus ACAD.HLP lines 308-329)
 
 - Prompt: `HATCH  Pattern (name,style / U / ?): <enter name and style>`.
   The style is a suffix on the pattern name, separated by a comma.

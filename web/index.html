@@ -483,13 +483,13 @@
         </ul>
         
         <h3>Verification</h3>
-        <p>The original <code>ACAD.EXE</code> under QEMU is the oracle. Every claim names its evidence: original exports, CGA frame comparisons, retained HLP pages, or Rust tests. No behaviour is asserted without differential proof.</p>
+        <p>The original <code>ACAD.EXE</code> under QEMU is the oracle. Every claim names its evidence: original exports, CGA frame comparisons, the original help file, or Rust tests. Behaviour without a differential test is documented as such.</p>
         
         <h3>Links</h3>
         <ul>
           <li><a href="https://github.com/dmytro-yemelianov/autocaded" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
           <li><a href="https://autocaded.yemelianov.dev" target="_blank" rel="noopener noreferrer">Live Web App</a></li>
-          <li><a href="docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">Compatibility Matrix</a></li>
+          <li><a href="https://github.com/dmytro-yemelianov/autocaded/blob/main/docs/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">Compatibility Matrix</a></li>
         </ul>
         
         <h3>License</h3>
@@ -559,6 +559,7 @@
         const rgba = cad.render_rgba(canvas.width, canvas.height);
         const pixels = new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, rgba.byteLength);
         ctx.putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
+        canvas.style.cursor = cad.menu_cursor_visible(canvas.width, canvas.height) ? 'none' : 'crosshair';
       } catch (err) {
         console.error('render error:', err);
       }
@@ -604,7 +605,17 @@
       return new Uint8Array(await res.arrayBuffer());
     }
 
+    // Opening replaces the drawing, so ask before edits are lost.
+    function mayReplaceDrawing(name) {
+      return !cad.has_unsaved_edits()
+        || window.confirm(`The current drawing has unsaved changes. Discard them and open ${name}?`);
+    }
+
     function openBytes(bytes, name) {
+      if (!mayReplaceDrawing(name)) {
+        message(`${name} was not opened; the current drawing is unchanged`);
+        return;
+      }
       try {
         cad.open_auto(bytes);
         fitToScreen();
@@ -705,7 +716,8 @@
         cad.command('ZOOM');
         cad.command('0.9X');
       } catch (err) {
-        // An empty drawing has no extents; keep its view.
+        // An empty drawing has no extents; keep its view and leave ZOOM.
+        cad.cancel();
       }
     }
 
@@ -727,7 +739,7 @@
         cad.command('ZOOM');
         cad.command(`${factor}X`);
       } catch (err) {
-        // Reported in the command area.
+        cad.cancel();
       }
       redraw();
     }
@@ -816,6 +828,10 @@
       openFile(e.dataTransfer.files && e.dataTransfer.files[0]);
     });
 
+    window.addEventListener('beforeunload', (e) => {
+      if (cad?.has_unsaved_edits()) e.preventDefault();
+    });
+
     // Save: write the chosen format under the open drawing's name.
     const EXPORTS = {
       dwg: { type: 'application/octet-stream', label: 'AutoCAD 1.4 drawing', data: () => cad.export_dwg('1.4') },
@@ -869,6 +885,8 @@
         // Build the bytes first: the picker must open while the change event
         // still counts as user activation.
         if (await save(new Blob([data()], { type }), filename, ext, label)) {
+          // Images do not hold the drawing, so only these two count as saved.
+          if (ext === 'dwg' || ext === 'dxf') cad.mark_saved();
           message(`Saved ${filename}`);
         }
       } catch (err) {

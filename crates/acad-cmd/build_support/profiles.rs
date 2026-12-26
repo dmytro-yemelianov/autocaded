@@ -13,6 +13,7 @@ pub struct Catalog {
 struct Profile {
     id: String,
     palette: String,
+    menu_cursor: String,
     tone: String,
     title_key: String,
     badge_key: String,
@@ -24,7 +25,7 @@ pub fn parse(input: &str, messages: &super::messages::Catalog) -> Result<Catalog
         return Err("oversized profile catalog".into());
     }
     let catalog: Catalog = serde_json::from_str(input).map_err(|e| e.to_string())?;
-    if catalog.schema_version != 1 || catalog.profiles.len() != 2 {
+    if catalog.schema_version != 2 || catalog.profiles.len() != 2 {
         return Err("unsupported profile schema or count".into());
     }
     let mut ids = BTreeSet::new();
@@ -34,6 +35,9 @@ pub fn parse(input: &str, messages: &super::messages::Catalog) -> Result<Catalog
         }
         if !matches!(profile.palette.as_str(), "pc16" | "aci256") {
             return Err("unknown profile palette".into());
+        }
+        if !matches!(profile.menu_cursor.as_str(), "none" | "outline") {
+            return Err("unknown menu cursor".into());
         }
         if !matches!(profile.tone.as_str(), "green" | "red") {
             return Err("unknown badge tone".into());
@@ -74,8 +78,9 @@ pub fn build() {
             _ => "Aci256",
         };
         let tone = super::messages::variant(&profile.tone);
+        let menu_cursor = super::messages::variant(&profile.menu_cursor);
         definitions.push_str(&format!(
-            "ProfileDef {{ id: ProfileId::{variant}, stable_id: {:?}, palette: acad_model::Palette::{palette}, tone: BadgeTone::{tone}, title: MessageId::{}, badge: MessageId::{}, status: MessageId::{}, source: {:?} }},\n",
+            "ProfileDef {{ id: ProfileId::{variant}, stable_id: {:?}, palette: acad_model::Palette::{palette}, menu_cursor: MenuCursor::{menu_cursor}, tone: BadgeTone::{tone}, title: MessageId::{}, badge: MessageId::{}, status: MessageId::{}, source: {:?} }},\n",
             profile.id, super::messages::variant(&profile.title_key), super::messages::variant(&profile.badge_key),
             super::messages::variant(&profile.status_key), profile.source));
     }

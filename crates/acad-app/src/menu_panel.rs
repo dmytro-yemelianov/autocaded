@@ -337,6 +337,52 @@ pub(crate) fn entry_at(
     Some(PanelHit::Entry(item_index))
 }
 
+/// P-CAD-inspired row cursor, using the same hit test as command clicks.
+/// Recomputed from the current page and size; blank rows have no cursor.
+pub(crate) fn cursor_rect(
+    menu: &MenuFile,
+    page: usize,
+    layout: &PanelLayout,
+    cursor: (f64, f64),
+) -> Option<(usize, usize, usize, usize)> {
+    let (x, y) = cursor;
+    if let PanelHit::Entry(index) = entry_at(menu, page, layout, x, y)? {
+        if resolve_entry(menu, page, index)?.label.trim().is_empty() {
+            return None;
+        }
+    }
+    let (left, top, width, height) = layout.rect;
+    if width <= 2 {
+        return None;
+    }
+    let row_y = ((y - top as f64) as usize / layout.row_height) * layout.row_height;
+    Some((
+        left + 2,
+        top + row_y,
+        width - 2,
+        layout.row_height.min(height - row_y),
+    ))
+}
+
+pub(crate) fn draw_cursor(
+    buffer: &mut [u32],
+    width: u32,
+    height: u32,
+    rect: (usize, usize, usize, usize),
+) {
+    let (x, y, w, h) = rect;
+    // A one-pixel outline keeps the row interior unfilled.
+    const INK: u32 = 0x0055_FFFF;
+    for (x, y, w, h) in [
+        (x, y, w, 1),
+        (x, y + h - 1, w, 1),
+        (x, y, 1, h),
+        (x + w - 1, y, 1, h),
+    ] {
+        draw_rect(buffer, width as usize, height as usize, x, y, w, h, INK);
+    }
+}
+
 /// Resolves a `PanelHit::Entry(index)` (a page-relative row index, per
 /// `entry_at`'s contract) to the real `MenuEntry` it refers to. This is the
 /// index-space fix the brief's sample code got wrong: `index` is an offset

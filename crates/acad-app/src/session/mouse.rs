@@ -304,6 +304,32 @@ impl Session {
         self.apply_effect(result)
     }
 
+    /// True when the rendered menu box replaces the host mouse pointer.
+    pub fn menu_cursor_visible(&self, width: u32, height: u32) -> bool {
+        self.menu_cursor_rect(width, height).is_some()
+    }
+
+    pub(crate) fn menu_cursor_rect(
+        &self,
+        width: u32,
+        height: u32,
+    ) -> Option<(usize, usize, usize, usize)> {
+        if self.profile.definition().menu_cursor != acad_cmd::profiles::MenuCursor::Outline
+            || self.main_menu_active()
+            || self.report_visible()
+        {
+            return None;
+        }
+        let menu = self.menu.as_ref()?;
+        let layout = menu_panel::layout_for(
+            menu,
+            self.menu_page,
+            width,
+            command_line::drawing_height(height),
+        );
+        menu_panel::cursor_rect(menu, self.menu_page, &layout, self.cursor?)
+    }
+
     /// Preview the same world point that a drawing click will submit. Menu and
     /// command-area hits use the physical cursor; they never preview drawing input.
     pub(crate) fn crosshair_position(&self, width: u32, height: u32) -> Option<(f64, f64)> {

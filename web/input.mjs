@@ -123,7 +123,11 @@ export function installCanvasInput(canvas, { session, redraw, zoom, onError }) {
     if (touches.size === 0) gesture = false;
   };
   canvas.addEventListener('pointerup', (event) => finish(event, false));
-  canvas.addEventListener('pointercancel', (event) => finish(event, true));
+  canvas.addEventListener('pointercancel', (event) => {
+    finish(event, true);
+    run((cad) => cad.clear_cursor());
+  });
+  canvas.addEventListener('pointerleave', () => run((cad) => cad.clear_cursor()));
 }
 
 export function installModalKeyboard(document, modal, close) {

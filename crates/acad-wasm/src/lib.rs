@@ -235,6 +235,15 @@ impl AutoCadSession {
         self.session.cursor(Some((x, y)));
     }
 
+    pub fn clear_cursor(&mut self) {
+        self.session.cursor(None);
+    }
+
+    /// The shared renderer owns the menu hit test and cursor policy.
+    pub fn menu_cursor_visible(&self, width: u32, height: u32) -> bool {
+        self.session.menu_cursor_visible(width, height)
+    }
+
     /// Drag the drawing by a physical pixel displacement while idle.
     pub fn pan(&mut self, dx: f64, dy: f64, width: u32, height: u32) -> Result<bool, JsValue> {
         self.session
@@ -324,6 +333,17 @@ impl AutoCadSession {
     pub fn export_svg(&self, width: u32, height: u32) -> Result<String, JsValue> {
         drawing_to_svg(self.session.drawing(), &self.fonts, width, height)
             .map_err(|e| JsValue::from_str(&e))
+    }
+
+    /// Whether opening another drawing would lose edits; the view alone
+    /// does not count, since the page fits each drawing it opens.
+    pub fn has_unsaved_edits(&self) -> bool {
+        self.session.has_unsaved_edits()
+    }
+
+    /// The page stored the current drawing as DWG or DXF.
+    pub fn mark_saved(&mut self) {
+        self.session.mark_saved();
     }
 
     /// Get detailed session state as JSON string.

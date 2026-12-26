@@ -26,28 +26,10 @@ CIRCLE      FILLET      MENU        REPEAT      WBLOCK
 COPY        GRID        MOVE        RESUME      ZOOM
 DBLIST      HATCH       OOPS        SHAPE       ?
 
-Point Entry: Absolute: x,y; Relative: @dx,dy; Distance, angle: @d<a
-Object selection: L = Last object; W = Within window
-Command repeat: press space or RETURN.\n";
-
-#[cfg(test)]
-const LINE_HELP: &str = "\
-The  LINE  command allows you to draw straight lines.
-
-Format:     LINE  From point:  <point>
-            To point:  <point>
-            To point:  <point>
-            To point:  RETURN to end line sequence
-
-You can continue the previous line or arc by responding to the
-\"From point:\" prompt with a space or RETURN.  If you are drawing
-a sequence of lines which will become a closed polygon, you may
-reply to the \"to point\" prompt with \"C\" to draw the last segment
-(close the polygon).
-
-Lines may be constrained to horizontal or vertical by the ORTHO command.
-
-Reference:  Section 3.1 of User Guide.\n";
+Points: x,y exact; @dx,dy from the last point; @distance<angle
+Selecting: numbers from LIST, LAST, ALL, or W for a window
+Return at the Command prompt repeats the last command.
+Enter HELP and a name from this list to read about it.\n";
 
 pub(crate) fn help_report(input: &str) -> Result<String, String> {
     let command = input.trim().to_ascii_uppercase();
@@ -135,7 +117,6 @@ pub(crate) fn database_listing(drawing: &Drawing) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::{Editor, Effect};
 
     #[test]
@@ -158,7 +139,7 @@ mod tests {
         let Effect::Report(line) = editor.submit("LINE").unwrap() else {
             panic!("HELP LINE should display command help");
         };
-        assert_eq!(line, LINE_HELP);
+        assert!(line.starts_with("LINE - draw straight lines\n"), "{line}");
         assert_eq!(editor.status(), "Help for LINE");
         assert_eq!(editor.drawing(), &source);
 

@@ -2012,3 +2012,22 @@ fn typed_space_submits_except_in_text_and_paths() {
     s.type_characters(" ").unwrap();
     assert!(s.prompt().starts_with("SCRIPT"), "{}", s.prompt());
 }
+
+#[test]
+fn unsaved_edits_ignore_the_view_and_clear_when_the_host_saves() {
+    let mut s = Session::default();
+    let run = |s: &mut Session, inputs: &[&str]| {
+        for input in inputs {
+            s.command(input).unwrap();
+        }
+    };
+    s.open_drawing(acad_dxf::parse(b"LINE,1\r\n0,0,4,3\r\n").unwrap());
+    run(&mut s, &["ZOOM", "E", "ZOOM", "0.9X"]);
+    assert!(s.is_dirty() && !s.has_unsaved_edits());
+    run(&mut s, &["LINE", "1,1", "2,2", ""]);
+    assert!(s.has_unsaved_edits());
+    s.mark_saved();
+    assert!(!s.has_unsaved_edits() && !s.is_dirty());
+    run(&mut s, &["SNAP", "0.5"]);
+    assert!(s.has_unsaved_edits(), "settings are part of the drawing");
+}

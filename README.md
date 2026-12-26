@@ -130,6 +130,10 @@ sample), Save as (DWG, DXF, SVG, PNG; named after the open drawing) and the
 [colour palette](#design-considerations). Everything else is the engine's own: keys go
 to its command area, as in the native window, and the screen menu takes clicks.
 
+Opening a drawing over unsaved edits, or leaving the page with them, asks first.
+Saving as DWG or DXF clears that state; exporting SVG or PNG does not. Zooming
+and panning alone never ask.
+
 Touch taps place points; idle drags pan, and two fingers pan/zoom without
 placing points. SKETCH drags draw. DXF export rejects control characters in
 text/names; PNG and SVG exports contain drawing geometry without the screen menu,
@@ -491,8 +495,10 @@ decompiler output. Each claim in
 [`docs/command-behavior.md`](docs/command-behavior.md) names its evidence: an
 original export, a CGA frame comparison, a retained HLP page, or Rust tests.
 
-**Corpus bytes stay out of git and releases.** Only `corpus/manifest.toml` is
-committed. Release archives contain the binaries, README and LICENSE; the wasm
+**Corpus bytes stay out of git and releases**, with one exception:
+`assets/acad.pat` holds the original hatch pattern definitions, which HATCH
+needs to reproduce AutoCAD 1.4 drawings. Otherwise only `corpus/manifest.toml`
+is committed. Release archives contain the binaries, README and LICENSE; the wasm
 archive and the public site carry AutoCADED's own font, menu and drawings
 ([`demo/`](demo/README.md)), which the page fetches at runtime through
 `assets/manifest.json`.

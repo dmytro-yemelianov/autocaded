@@ -90,7 +90,7 @@ fn main() {
         "unsupported command catalog schema"
     );
     assert!(!catalog.commands.is_empty(), "empty command catalog");
-    const HELP_PATH: &str = "resources/acad.hlp";
+    const HELP_PATH: &str = "resources/help.txt";
     println!("cargo:rerun-if-changed={HELP_PATH}");
     let help = fs::read_to_string(HELP_PATH).expect(HELP_PATH);
     let help_topics: BTreeSet<_> = help
@@ -145,7 +145,7 @@ fn main() {
         assert_eq!(
             command.help_topic.as_deref(),
             expected_help,
-            "invalid retained help label: {}",
+            "invalid help label: {}",
             command.id
         );
         let help_topic = match &command.help_topic {
