@@ -1,31 +1,31 @@
-*angle,Angle steel
+*angle,L-shaped sections in rows
 0, 0,0, 0,.275, .2,-.075
 90, 0,0, 0,.275, .2,-.075
-*ansi31,ANSI Iron, Brick, Stone masonry
+*ansi31,Single diagonal lines, close
 45, 0,0, 0,.125
-*ansi32,ANSI Steel
+*ansi32,Paired diagonal lines
 45, 0,0, 0,.375
 45, .176776695,0, 0,.375
-*ansi33,ANSI Bronze, Brass, Copper
+*ansi33,Diagonals, solid and dashed in turn
 45, 0,0, 0,.25
 45, .176776695,0, 0,.25, .125,-.0625
-*ansi34,ANSI Plastic, Rubber
+*ansi34,Diagonals in groups of four
 45, 0,0, 0,.75
 45, .176776695,0, 0,.75
 45, .353553391,0, 0,.75
 45, .530330086,0, 0,.75
-*ansi35,ANSI Fire brick, Refractory material
+*ansi35,Diagonals, solid and dash-dot in turn
 45, 0,0, 0,.25
 45, .176776695,0, 0,.25, .3125,-.0625,0,-.0625
-*ansi36,ANSI Marble, Slate, Glass
+*ansi36,Staggered dash-dot diagonals
 45, 0,0, .21875,.125, .3125,-.0625,0,-.0625
-*ansi37,ANSI Lead, Zinc, Magnesium, Sound/Heat/Elec Insulation
+*ansi37,Diagonal crosshatch
 45, 0,0, 0,.125
 135, 0,0, 0,.125
-*ansi38,ANSI Aluminum
+*ansi38,Diagonals crossed by short dashes
 45, 0,0, 0,.125
 135, 0,0, .25,.125, .3125,-.1875
-*box,Box steel
+*box,Nested boxes
 90, 0,0, 0,1
 90, .25,0, 0,1
 0, 0,0, 0,1, -.25,.25
@@ -34,41 +34,41 @@
 0, 0,.75, 0,1, .25,-.25
 90, .5,0, 0,1, .25,-.25
 90, .75,0, 0,1, .25,-.25
-*brass,Brass material
+*brass,Solid and dashed rows in turn
 0, 0,0, 0,.25
 0, 0,.125, 0,.25, .125,-.0625
-*brick,Brick or masonry-type surface
+*brick,Brick wall, joints offset by row
 0, 0,0, 0,.25
 90, 0,0, 0,.5, .25,-.25
 90, .25,0, 0,.5, -.25,.25
-*clay,Clay material
+*clay,Three close lines, then a dashed one
 0, 0,0, 0,.1875
 0, 0,.03125, 0,.1875
 0, 0,.0625, 0,.1875
 0, 0,.125, 0,.1875, .1875,-.125
-*cork,Cork material
+*cork,Level lines with short slanted strokes
 0, 0,0, 0,.125
 135, .0625,-.0625, 0,.35355339, .176776696,-.176776696
 135, .09375,-.0625, 0,.35355339, .176776696,-.176776696
 135, .125,-.0625, 0,.35355339, .176776696,-.176776696
-*cross,A series of crosses
+*cross,Scattered plus signs
 0, 0,0, .25,.25, .125,-.375
 90, .0625,-.0625, .25,.25, .125,-.375
-*dash,Dashed lines
+*dash,Staggered dashes
 0, 0,0, .125,.125, .125,-.125
-*dolmit,Geological rock layering
+*dolmit,Level lines with slanted joints
 0, 0,0, 0,.25
 45, 0,0, 0,.70710678, .35355339,-.70710768
-*dots,A series of dots
+*dots,Even field of dots
 0, 0,0, .03125,.0625, 0,-.0625
-*earth,Earth or ground (subterranean)
+*earth,Blocks of dashes, level and upright
 0, 0,0, .25,.25, .25,-.25
 0, 0,.09375, .25,.25, .25,-.25
 0, 0,.1875, .25,.25, .25,-.25
 90, .03125,.21875, .25,.25, .25,-.25
 90, .125,.21875, .25,.25, .25,-.25
 90, .21875,.21875, .25,.25, .25,-.25
-*escher,Escher pattern
+*escher,Interlocking three-way figure
 60, 0,0, -.6,1.039230484, 1.1,-.1
 180, 0,0, -.6,1.039230484, 1.1,-.1
 300, 0,0, .6,1.039230484, 1.1,-.1
@@ -90,80 +90,78 @@
 120, -.25,.08660254, .6,1.039230484, .7,-.5
 240, -.25,-.08660254, .6,1.039230484, .7,-.5
 240, .05,-.259807621, .6,1.039230484, .7,-.5
-*flex,Flexible material
+*flex,Dashes joined by small bends
 0, 0,0, 0,.25, .25,-.25
 45, .25,0, .176776695,.176776695, .0625,-.228553391,.0625,-.353553391
-*grass,Grass area
+*grass,Scattered tufts
 90, 0,0, .707106781,.707106781, .1875,-1.226713563
 45, 0,0, 0,1, .1875,-.8125
 135, 0,0, 0,1, .1875,-.8125
-*grate,Grated area
+*grate,Fine rows with wider columns
 0, 0,0, 0,.03125
 90, 0,0, 0,.125
-*hex,Hexagons
+*hex,Six-sided cells in columns
 0, 0,0, 0,.216506351, .125,-.25
 120, 0,0, 0,.216506351, .125,-.25
 60, .125,0, 0,.216506351, .125,-.25
-*honey,Honeycomb pattern
+*honey,Six-sided cells, staggered
 0, 0,0, .1875,.108253175, .125,-.25
 120, 0,0, .1875,.108253175, .125,-.25
 60, 0,0, .1875,.108253175, -.25,.125
-*hound,Houndstooth check
+*hound,Woven check
 0, 0,0, .25,.0625, 1,-.5
 90, 0,0, -.25,.0625, 1,-.5
-*insul,Insulation material
+*insul,One solid row, two dashed rows
 0, 0,0, 0,.375
 0, 0,.125, 0,.375, .125,-.125
 0, 0,.25, 0,.375, .125,-.125
-*line,Parallel horizontal lines
+*line,Level lines
 0, 0,0, 0,.125
-*mudst,Mud and sand
+*mudst,Dash followed by two dots
 0, 0,0, .5,.25, .25,-.25,0,-.25,0,-.25
-*net,Horizontal / vertical grid
+*net,Square mesh
 0, 0,0, 0,.125
 90, 0,0, 0,.125
-*net3,Network pattern 0-60-120
+*net3,Triangular mesh, lines at 0, 60 and 120
 0, 0,0, 0,.125
 60, 0,0, 0,.125
 120, 0,0, 0,.125
-*plast,Plastic material
+*plast,Level lines in groups of three
 0, 0,0, 0,.25
 0, 0,.03125, 0,.25
 0, 0,.0625, 0,.25
-*plasti,Plastic material
+*plasti,Three close lines and one apart
 0, 0,0, 0,.25
 0, 0,.03125, 0,.25
 0, 0,.0625, 0,.25
 0, 0,.15625, 0,.25
-*sacncr,Concrete
+*sacncr,Diagonal lines with rows of dots
 45, 0,0, 0,.09375
 45, .066291261,0, 0,.09375, 0,-.09375
-*square,Small aligned squares
+*square,Separate small squares
 0, 0,0, 0,.125, .125,-.125
 90, 0,0, 0,.125, .125,-.125
-*stars,Star of David
+*stars,Six-pointed stars
 0, 0,0, 0,.216506351, .125,-.125
 60, 0,0, 0,.216506351, .125,-.125
 120, .0625,.108253176, 0,.216506351, .125,-.125
-*steel,Steel material
+*steel,Diagonal lines in pairs
 45, 0,0, 0,.125
 45, 0,.0625, 0,.125
-*swamp,Swampy area
+*swamp,Reed clumps on short dashes
 0, 0,0, .5,.866025403, .125,-.875
 90, .0625,0, .866025403,.5, .0625,-1.669550806
 90, .078125,0, .866025403,.5, .05,-1.682050806
 90, .046875,0, .866025403,.5, .05,-1.682050806
 60, .09375,0, .5,.866025403, .04,-.96
 120, .03125,0, .5,.866025403, .04,-.96
-*trans,Heat transfer material
+*trans,Solid and evenly dashed rows in turn
 0, 0,0, 0,.25
 0, 0,.125, 0,.25, .125,-.125
-*triang,Equilateral triangles
+*triang,Separate triangles
 60, 0,0, .1875,.324759526, .1875,-.1875
 120, 0,0, .1875,.324759526, .1875,-.1875
 0, -.09375,.162379763, .1875,.324759526, .1875,-.1875
-*zigzag,Staircase effect
+*zigzag,Stair steps
 0, 0,0, .125,.125, .125,-.125
 90, .125,0, .125,.125, .125,-.125
-0, .078125,0, .866025403,.5, .05,-1.682050806
-90, .046875,0, .8660

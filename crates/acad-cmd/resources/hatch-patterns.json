@@ -3,117 +3,117 @@
   "patterns": [
     {
       "token": "EARTH",
-      "description": "Earth or ground (subterranean)",
+      "description": "Blocks of dashes, level and upright",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:41"
     },
     {
       "token": "ESCHER",
-      "description": "Escher pattern",
+      "description": "Interlocking three-way figure",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:42"
     },
     {
       "token": "FLEX",
-      "description": "Flexible material",
+      "description": "Dashes joined by small bends",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:43"
     },
     {
       "token": "GRASS",
-      "description": "Grass area",
+      "description": "Scattered tufts",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:44"
     },
     {
       "token": "GRATE",
-      "description": "Grated area",
+      "description": "Fine rows with wider columns",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:45"
     },
     {
       "token": "HEX",
-      "description": "Hexagons",
+      "description": "Six-sided cells in columns",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:46"
     },
     {
       "token": "HONEY",
-      "description": "Honeycomb pattern",
+      "description": "Six-sided cells, staggered",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:47"
     },
     {
       "token": "HOUND",
-      "description": "Houndstooth check",
+      "description": "Woven check",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:48"
     },
     {
       "token": "INSUL",
-      "description": "Insulation material",
+      "description": "One solid row, two dashed rows",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:49"
     },
     {
       "token": "LINE",
-      "description": "Parallel horizontal lines",
+      "description": "Level lines",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:50"
     },
     {
       "token": "MUDST",
-      "description": "Mud and sand",
+      "description": "Dash followed by two dots",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:51"
     },
     {
       "token": "NET",
-      "description": "Horizontal / vertical grid",
+      "description": "Square mesh",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:52"
     },
     {
       "token": "NET3",
-      "description": "Network pattern 0-60-120",
+      "description": "Triangular mesh, lines at 0, 60 and 120",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:53"
     },
     {
       "token": "PLAST",
-      "description": "Plastic material",
+      "description": "Level lines in groups of three",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:54"
     },
     {
       "token": "PLASTI",
-      "description": "Plastic material",
+      "description": "Three close lines and one apart",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:55"
     },
     {
       "token": "SACNCR",
-      "description": "Concrete",
+      "description": "Diagonal lines with rows of dots",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:56"
     },
     {
       "token": "SQUARE",
-      "description": "Small aligned squares",
+      "description": "Separate small squares",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:57"
     },
     {
       "token": "STARS",
-      "description": "Star of David",
+      "description": "Six-pointed stars",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:58"
     },
     {
       "token": "STEEL",
-      "description": "Steel material",
+      "description": "Diagonal lines in pairs",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:59"
     },
     {
       "token": "SWAMP",
-      "description": "Swampy area",
+      "description": "Reed clumps on short dashes",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:60"
     },
     {
       "token": "TRANS",
-      "description": "Heat transfer material",
+      "description": "Solid and evenly dashed rows in turn",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:61"
     },
     {
       "token": "TRIANG",
-      "description": "Equilateral triangles",
+      "description": "Separate triangles",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:62"
     },
     {
       "token": "ZIGZAG",
-      "description": "Staircase effect",
+      "description": "Stair steps",
       "source": "v0.4.3:crates/acad-cmd/src/lib.rs:63"
     }
   ]
