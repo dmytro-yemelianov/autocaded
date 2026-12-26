@@ -1,6 +1,6 @@
 # Native layer visibility and signed persistence contract
 
-Retained `crates/acad-cmd/resources/acad.hlp` LAYER topic (lines 369–381)
+Retained `corpus/System/ACAD.HLP` LAYER topic (lines 369–381)
 supports numeric current layers, ON/OFF comma lists, COLOR x and ?. The COLOR
 help page (lines 158–172) establishes colors 1–7. These dialogue forms now
 execute in Rust, either after a LAYER prompt or as `LAYER OFF 1,2` / `LAYER

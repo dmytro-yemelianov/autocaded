@@ -12,7 +12,7 @@ Schema version 1 retains `id`, `token`, `aliases`, and `source`, and adds:
 | `category` | `drawing`, `editing`, `settings`, `view`, `inquiry`, `files`, `automation`, `help`, `devices`; current presentation policy |
 | `availability` | `software` or `device_required` |
 | `lineage` | `retained_dispatcher` or `additional` |
-| `help_topic` | Exact retained `acad.hlp` label, or JSON `null` |
+| `help_topic` | Exact topic label in `help.txt`, or JSON `null` |
 | `label_key` | `command.<id>.label` |
 | `summary_key` | `command.<id>.summary` |
 
@@ -29,9 +29,9 @@ release. `source` continues to identify the v0.4.3 Rust dispatcher extraction;
 it is distinct from membership in the retained inventory.
 
 Help topics are obtained mechanically from the backslash-delimited labels in
-`crates/acad-cmd/resources/acad.hlp`, without inferred labels. A canonical token
+`crates/acad-cmd/resources/help.txt`, without inferred labels. A canonical token
 with a matching label records that label; otherwise it records `null`. Thus COLOR
-is additional by inventory membership and still has retained help. Existing
+is additional by inventory membership and still has a help page. Existing
 alias resolution, including RES/RESOLUTION resolving to SNAP, is unchanged.
 
 The build script rejects unknown enum values, missing discovery fields, malformed

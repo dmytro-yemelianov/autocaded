@@ -4,8 +4,8 @@ This note selects the native Rust contract for task B2 (circular ARRAY options,
 BREAK of TRACE and BREAK's point-picking dialogue). It separates three kinds of
 evidence:
 
-- **HLP**: retained `ACAD.HLP` lines 55-70 (ARRAY) and 102-113 (BREAK), shipped
-  as `crates/acad-cmd/resources/acad.hlp`.
+- **HLP**: retained `ACAD.HLP` lines 55-70 (ARRAY) and 102-113 (BREAK) in the
+  local corpus (`corpus/System/ACAD.HLP`).
 - **Strings**: prompt and message strings retained in `ACAD.OVL`
   (`strings corpus/System/ACAD.OVL`).
 - **In-tree runs**: the original `ACAD.EXE` executed by the in-tree 8086/DOS

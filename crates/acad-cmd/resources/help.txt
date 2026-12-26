@@ -1,0 +1,504 @@
+AutoCADED command help. Written for this project; see README.md here.
+A line starting with a backslash names a topic; topics in a row share a page.
+\ARC
+ARC - draw part of a circle
+
+Give three points on the arc, or build it from its center or its ends.
+
+  start, second, end     three points on the arc
+  C at the first prompt  center first, then the start point
+  C at the second        start, center, then the end direction,
+                         A for an included angle or L for a chord length
+  E at the second        start, end, then R for a radius, A for an
+                         included angle or D for a starting direction
+
+Positive angles turn counterclockwise, negative ones clockwise. A negative
+radius or chord picks the longer arc. Return at the first prompt carries on
+smoothly from the last line or arc and asks only for the end point.
+
+See also: LINE, CIRCLE, FILLET
+\AREA
+AREA - measure the area inside a set of points
+
+Enter the corners in order and press Return after the last one. At least
+three are needed; the outline closes itself. Answer E at the first prompt
+to measure circles, quadrilaterals or closed loops of lines instead.
+
+See also: DIST, ID, LIST
+\ARRAY
+ARRAY - copy objects into a regular pattern
+
+Choose the objects, then R or C.
+
+  R  rectangular: columns, rows, and the spacing of each
+  C  circular: center, angle between items, and the number of items
+
+For a circular array a positive angle steps counterclockwise. Instead of a
+count you may give the angle to fill as a negative number, so -360 goes all
+the way round. When a single block is copied, you can also have each copy
+turned to follow the circle.
+
+See also: COPY, REPEAT
+\AXIS
+AXIS - show ruler ticks along the edges of the drawing area
+
+  ON, OFF   show or hide the ticks
+  number    tick spacing in drawing units
+  numberX   spacing as a multiple of SNAP: 5X marks every fifth step
+
+The setting is saved in DWG files. DXF has no place for it.
+
+See also: GRID, SNAP
+\BASE
+BASE - set the reference point of this drawing
+
+When this drawing is inserted into another one, the base point is what
+lands on the insertion point.
+
+See also: INSERT, BLOCK
+\BLOCK
+BLOCK - turn objects into a named block
+
+Enter a name, the base point, and the objects. They leave the drawing and
+become a definition that INSERT can place many times. UNDO takes it back.
+
+See also: INSERT, WBLOCK
+\BREAK
+BREAK - cut a piece out of a line, arc, circle or trace
+
+Point at the object; that point is also where the cut starts. Then give the
+point where it ends, or F to choose a new start first. A cut that runs past
+an end shortens the object. A circle loses the part that runs
+counterclockwise from the first point to the second, leaving an arc.
+
+See also: ERASE, FILLET
+\CHANGE
+CHANGE - edit objects that are already drawn
+
+Select the objects and give a point. What it does depends on the object:
+
+  line     the end nearer to the point moves there
+  circle   the radius grows or shrinks to reach the point
+  block    moves to the point; a new angle may follow
+  text     moves to the point; height, angle and wording may follow
+
+Return keeps the current value at any of the follow-up prompts. Answer L
+instead of a point to move the objects to another layer.
+
+See also: MOVE, LAYER
+\CIRCLE
+CIRCLE - draw a circle
+
+Start with the center, then give the radius as a number or as a point the
+circle should pass through. Answer D to enter the diameter instead.
+
+  2P  the circle whose diameter joins two points
+  3P  the circle through three points
+
+Both are answers to the first prompt.
+
+See also: ARC
+\COLOR
+\COLORS
+COLOR - set the color of the current layer
+
+Colors belong to layers, not to single objects. Enter a color number, then
+the layer to work on next, or Return to stay on this one.
+
+  1 red      2 yellow    3 green    4 cyan
+  5 blue     6 magenta   7 white
+
+LAYER can color the current layer too.
+
+See also: LAYER
+\COPY
+COPY - duplicate objects
+
+Enter a displacement x,y and press Return, or give two points to copy from
+one to the other. Then select the objects. The originals stay in place.
+
+See also: MOVE, ARRAY
+\DBLIST
+DBLIST - list everything stored in the drawing
+
+Prints every object in drawing order, block contents included. For a few
+objects, LIST is quicker to read.
+
+See also: LIST, STATUS
+\DELAY
+DELAY - pause a command script
+
+Enter a whole number of milliseconds, up to 32767. Zero or less does not
+wait. Outside a script the command has no effect.
+
+See also: RESUME
+\DIM
+\DIMENSION
+DIM - dimension a horizontal or vertical distance
+
+Give the origin of the first extension line, a point where the dimension
+line should cross, and the origin of the second extension line. Return
+accepts the measured text; type something to replace it.
+
+At the first prompt you can also answer:
+
+  A  change the arrow size
+  T  choose whether text stays horizontal
+  B  measure again from the last dimension's first line
+  C  continue the chain from its second line
+
+See also: DIST, UNITS
+\DIST
+DIST - measure between two points
+
+The distance appears in the current UNITS format. Nothing is drawn.
+
+See also: AREA, ID, UNITS
+\END
+END - save the drawing and leave the editor
+
+An unnamed drawing asks for a file name first. When an existing file is
+replaced, its old contents are kept beside it as a .BAK file. You go back
+to the Main Menu if you came from there; otherwise the program closes.
+
+See also: QUIT
+\ENDREP
+ENDREP - finish the pattern started by REPEAT
+
+Enter the number of columns and rows, then the distance between columns and
+between rows. A distance can be a number or two points. Everything drawn
+since REPEAT becomes one object repeated on that lattice.
+
+See also: REPEAT, ARRAY
+\ERASE
+ERASE - remove objects from the drawing
+
+Pick objects, or answer W for a window, LAST for the newest object or ALL
+for everything. OOPS brings back the last things erased.
+
+See also: OOPS, BREAK
+\FILES
+FILES - manage files without leaving the editor
+
+Opens a numbered menu for listing drawings and other files, deleting files
+and renaming one. The wildcards * and ? work when listing and deleting.
+Deleted files cannot be brought back. Drive A is the current folder.
+
+See also: MENU, LOAD
+\FILL
+FILL - paint solids and traces, or only outline them
+
+  ON    draw them filled
+  OFF   draw outlines, which keeps a busy drawing readable
+
+See also: SOLID, TRACE
+\FILLET
+FILLET - join two lines with a rounded corner
+
+Select two lines. They are extended or trimmed to meet the arc between
+them. Answer R first to set the radius, which the drawing remembers. It
+starts at zero, and a zero radius simply makes the lines meet in a corner.
+
+See also: ARC, BREAK
+\GRID
+GRID - show a grid of reference dots inside the drawing limits
+
+  ON, OFF   show or hide the dots
+  number    spacing in drawing units; 0 follows SNAP
+  numberX   spacing as a multiple of SNAP
+
+The dots are a visual aid and never become part of the drawing. Far zoomed
+out, only some of them are shown.
+
+See also: SNAP, AXIS, LIMITS
+\HATCH
+HATCH - fill closed shapes with a pattern
+
+Name a pattern, then set its scale and angle and select the boundary.
+Answer ? to see the built-in patterns, or U to make a simple one from an
+angle, a spacing and an optional second set of lines across the first.
+
+A style letter after the name, as in NET,O, decides what happens to shapes
+inside the boundary:
+
+  N   normal: alternate between filled and empty, going inward
+  O   outer: fill only the outermost ring
+  I   ignore: fill straight across everything
+
+See also: FILL, BLOCK
+\HELP
+\?
+HELP - explain a command
+
+Enter a command name to read its page, or press Return for the list of
+commands. ? does the same. Escape or an empty Return closes the page.
+\ID
+ID - show the coordinates of a point
+
+Pick or type a point to read its X and Y in the current UNITS format.
+
+See also: DIST, UNITS
+\INSERT
+INSERT - place a block or another drawing
+
+Enter the name of a block or of a drawing file, the insertion point, the X
+and Y scale and the rotation angle. Return accepts a scale of 1 and no
+rotation. To set both scales at once, give the opposite corner of a box
+when asked for the X scale.
+
+The result is a single object. Put * before the name to place its parts as
+separate objects.
+
+See also: BLOCK, BASE, WBLOCK
+\LAYER
+LAYER - choose the layer to draw on, and what is shown
+
+  number   make that layer current
+  ON       show layers; list the numbers with commas
+  OFF      hide layers, listed the same way
+  COLOR    set the color of the current layer
+  ?        list the layers with their colors
+
+Hidden objects stay in the drawing and are saved with it.
+
+See also: COLOR, CHANGE
+\LIMITS
+LIMITS - set the working area of the drawing
+
+Give the lower left and the upper right corner. The grid covers this area,
+and ZOOM A shows all of it. You can still draw outside.
+
+See also: ZOOM, GRID
+\LINE
+LINE - draw straight lines
+
+Enter a start point and then as many further points as you like. Return
+ends the run, and C closes it back to its first point. Every segment is an
+object of its own.
+
+  x,y          an exact position
+  @dx,dy       a step from the previous point
+  @dist<angle  a distance and a direction
+
+Return at the first prompt starts where the last line or arc ended. ORTHO
+keeps lines placed with the mouse level or upright.
+
+See also: ARC, TRACE, ORTHO
+\LIST
+LIST - show the stored details of selected objects
+
+Reports type, layer, position and size of each object you select. Press
+Return when you have finished picking.
+
+See also: DBLIST, STATUS
+\LOAD
+LOAD - load a shape or font file
+
+Enter the name of an .SHP file without its extension. The shapes it holds
+become available to SHAPE; a font is used by the text you add afterwards.
+
+See also: SHAPE, TEXT
+\MENU
+MENU - load another screen menu
+
+Enter the name of an .MNU file without its extension. Return without a name
+removes the menu from the screen; typed commands go on working.
+\MOVE
+MOVE - shift objects to another place
+
+Enter a displacement x,y and press Return, or give two points to move from
+one to the other. Then select the objects.
+
+See also: COPY, CHANGE
+\OOPS
+OOPS - bring back what was last erased
+
+Restores the objects removed by the latest ERASE and keeps everything drawn
+since. It works once for each ERASE.
+
+See also: ERASE
+\ORTHO
+ORTHO - keep mouse lines horizontal or vertical
+
+Answer ON or OFF. Points you type are always used exactly as entered.
+
+See also: SNAP, LINE
+\PAN
+PAN - slide the view without changing its size
+
+Give two points to drag the drawing from one to the other, or a relative
+step such as @5,0 followed by Return.
+
+See also: ZOOM
+\PLOT
+PLOT - draw on a plotter
+
+Not available here: it needs plotter hardware from the original system. The
+browser version can save the drawing as SVG or PNG instead.
+\POINT
+POINT - mark a single point
+
+Useful as a reference mark. Its size on screen does not change with zoom.
+
+See also: ID
+\QPLOT
+QPLOT - print a quick copy of the screen
+
+Not available here: it needs a printer from the original system.
+
+See also: PLOT
+\QUIT
+QUIT - leave the editor without saving
+
+Answer Y or YES to discard the changes. Any other answer keeps you in the
+drawing with nothing lost.
+
+See also: END
+\REDRAW
+REDRAW - paint the screen again
+
+Refreshes the display and leaves the drawing as it is.
+
+See also: REGEN
+\REGEN
+REGEN - rebuild the display from the stored drawing
+
+Here it does the same visible job as REDRAW. The drawing is not changed.
+
+See also: REDRAW
+\REPEAT
+REPEAT - start recording a repeated pattern
+
+What you draw next, up to ENDREP, is kept as one group. ENDREP then asks
+for its columns and rows. For existing objects, or a circular pattern, use
+ARRAY.
+
+See also: ENDREP, ARRAY
+\RESUME
+RESUME - carry on with an interrupted script
+
+A script stops on an error, or when you type, click or cancel. RESUME goes
+on from the next item it had not yet read.
+
+See also: DELAY
+\SNAP
+SNAP - round mouse points to a regular spacing
+
+  ON, OFF   use the spacing or ignore it
+  number    set the spacing and switch it on
+
+Points you type are used exactly as entered. RES and RESOLUTION are other
+names for this command.
+
+See also: GRID, ORTHO, AXIS
+\SHAPE
+SHAPE - place a symbol from a loaded shape file
+
+Enter the name of the shape, the insertion point, the height and the angle.
+Load the file that defines it first.
+
+See also: LOAD, INSERT
+\SKETCH
+SKETCH - draw freehand with the mouse
+
+First set the record increment, the shortest segment to keep. In the
+window, hold the button to draw. While sketching you can press:
+
+  P       lift or lower the pen
+  .       draw one line to the pointer
+  E       erase back to a place you point at
+  C       connect to the end of the last line
+  R       record the lines so far and go on
+  X       record the lines and finish
+  Q       drop the unrecorded lines and finish
+
+Lines stay temporary until you record them. Return also records and ends.
+
+See also: LINE, SNAP
+\SOLID
+SOLID - draw filled three- or four-sided areas
+
+Enter the first two corners along one edge, then the two on the opposite
+edge in the same direction, not going round the shape. Return at the fourth
+corner makes a triangle. Further pairs of points extend the area, and
+Return at a third point ends it.
+
+See also: FILL, TRACE, HATCH
+\STATUS
+STATUS - summarize the drawing and its settings
+
+Shows extents, limits, view, layers, drawing modes, units and the default
+sizes.
+
+See also: LIST, UNITS
+\TABLET
+TABLET - trace a paper drawing on a digitizing tablet
+
+Not available here: it needs a digitizer from the original system.
+\TEXT
+TEXT - write a line of text
+
+Enter where the text starts, then its height, angle and wording. The height
+and angle can be shown with points. At the first prompt you can also answer:
+
+  A  fit the text between two points
+  C  center the text on a point
+  R  end the text at a point
+
+After placing text, press Return at the Command prompt to add another line
+below it in the same style.
+
+See also: LOAD, CHANGE
+\TRACE
+TRACE - draw lines with a width
+
+Set the width, then enter points as for LINE and press Return to finish.
+Corners are mitered so that the pieces join cleanly.
+
+See also: LINE, FILL
+\UNITS
+UNITS - choose how distances are written
+
+  1  scientific      1.55E+01
+  2  decimal         15.5000
+  3  engineering     1'-3.5"
+  4  architectural   1'-3 1/2"
+
+All four examples show 15.5 drawing units. Next, set the number of decimal
+places, or for style 4 the smallest fraction of an inch. The drawing itself
+is not rescaled.
+
+See also: DIST, STATUS
+\WBLOCK
+WBLOCK - write part of the drawing to its own file
+
+Enter a file name; .DWG is added for you. You are asked before an existing
+file is replaced. Then say what to write:
+
+  a block name   the contents of that block
+  *              the whole drawing, without blocks that are never used
+  Return         objects you select, after giving a base point
+
+The current drawing and its file name stay as they are.
+
+See also: BLOCK, INSERT
+\ZOOM
+ZOOM - look closer, or see more of the drawing
+
+  number    a scale compared with ZOOM A; 2 is twice as large
+  numberX   a scale compared with the present view; 0.5X is half
+  A         all: the limits and everything visible
+  E         extents: fit whatever has been drawn
+  W         window: fill the screen with a box you mark
+  C         center: choose the middle point and the view height
+  L         lower left: choose that corner and the view height
+  P         previous: return to the view before this one
+
+Only the view changes. The objects keep their size, and distances measured
+with DIST stay the same. In the browser, the mouse wheel zooms while no
+command is running.
+
+E needs at least one visible object. If nothing has been drawn yet, use A,
+which falls back to the drawing limits.
+
+See also: PAN, LIMITS

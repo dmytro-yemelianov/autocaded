@@ -1,6 +1,6 @@
 # Native TEXT layout, continuation and CHANGE policy
 
-Retained `crates/acad-cmd/resources/acad.hlp` lines 612–633 describe A/C/R,
+Retained `corpus/System/ACAD.HLP` lines 612–633 describe A/C/R,
 height by value/two points, angle by angle/point, and repeated lines below the
 previous line. Lines 118–133 describe TEXT location, angle and content CHANGE.
 The following placement, prompt and history choices are native Rust contracts;

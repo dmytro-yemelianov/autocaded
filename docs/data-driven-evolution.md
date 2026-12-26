@@ -57,8 +57,8 @@ and punctuation limits are documented in [UI glyphs](ui-glyphs.md).
 with versioned source locations. Build validation generates its existing consumer
 records; the former Rust literal table is removed.
 
-Menus/macros, fonts, and retained HELP already load from assets. HELP's historical
-list and topic labels remain retained presentation. `resources/profiles.json` now defines the evidenced `frozen`/`modern` palette
+Menus/macros, fonts, and HELP already load from assets. HELP's topic labels follow
+the recovered dispatcher; its page text is AutoCADED's own. `resources/profiles.json` now defines the evidenced `frozen`/`modern` palette
 presets and their label/status/badge policies. Native `--mode`, API, WebAssembly,
 and browser use Session's shared application path. Locale and manual palette
 remain separate presentation state; switching preserves the document, view,

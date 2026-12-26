@@ -1,7 +1,7 @@
-//! Retained ACAD.HLP pages, independent of host files and drawing state.
+//! AutoCADED's own help pages, independent of host files and drawing state.
 use std::{collections::BTreeMap, sync::OnceLock};
 
-const SOURCE: &str = include_str!("../../resources/acad.hlp");
+const SOURCE: &str = include_str!("../../resources/help.txt");
 
 pub(super) fn page(command: &str) -> Option<&'static str> {
     static PAGES: OnceLock<BTreeMap<&'static str, String>> = OnceLock::new();
@@ -33,8 +33,7 @@ pub(super) fn page(command: &str) -> Option<&'static str> {
         finish(&mut pages, &mut aliases, &mut body);
         pages
     });
-    // These two names share SNAP state in the recovered command dispatcher;
-    // the retained help file only labels that page SNAP.
+    // These two names share SNAP state in the recovered command dispatcher.
     let topic = match command {
         "RES" | "RESOLUTION" => "SNAP",
         topic => topic,
@@ -57,10 +56,10 @@ mod tests {
     }
 
     #[test]
-    fn final_zoom_page_excludes_dos_eof_and_cluster_slack() {
+    fn final_zoom_page_is_complete_and_excludes_topic_labels() {
         let text = page("ZOOM").unwrap();
-        assert!(text.starts_with("The ZOOM command"));
-        assert!(text.ends_with("Reference:  Section 4.3 of User Guide.\n"));
+        assert!(text.starts_with("ZOOM - "));
+        assert!(text.ends_with("See also: PAN, LIMITS\n"));
         assert!(!text.contains('\r') && !text.contains('\u{1a}') && !text.contains("\\ZOOM"));
     }
 }

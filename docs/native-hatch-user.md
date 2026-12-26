@@ -7,7 +7,7 @@ styles (`N`/`O`/`I`) are unchanged from `docs/native-hatch-styles.md`.
 
 ## Evidence
 
-### Help file (acad.hlp lines 308-329)
+### Help file (corpus ACAD.HLP lines 308-329)
 
 - `HATCH  Pattern (name,style / U / ?): <enter name and style>`.
 - `"?" will list the standard patterns on file, and "U" prompts you to

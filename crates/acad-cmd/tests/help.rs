@@ -4,7 +4,7 @@ use acad_cmd::{Editor, Effect};
 const COMMANDS: &str = "LINE POINT CIRCLE SHAPE REPEAT ENDREP TEXT ARC TRACE LOAD SOLID LIST INSERT BASE ORTHO LAYER GRID LIMITS ID RES RESOLUTION ZOOM PAN MOVE ERASE MENU REDRAW STATUS REGEN DBLIST DIST CHANGE END QUIT ? AREA OOPS TABLET PLOT DELAY RESUME COPY BLOCK DIM QPLOT SNAP FILL HELP UNITS ARRAY WBLOCK AXIS HATCH FILLET BREAK SKETCH FILES";
 
 #[test]
-fn every_recovered_command_has_retained_help_without_editing_the_drawing() {
+fn every_recovered_command_has_help_without_editing_the_drawing() {
     for name in COMMANDS.split_whitespace() {
         let mut editor = Editor::default();
         for input in ["LINE", "1,2", "3,4", ""] {
@@ -15,7 +15,7 @@ fn every_recovered_command_has_retained_help_without_editing_the_drawing() {
         let Effect::Report(text) = editor.submit(&name.to_ascii_lowercase()).unwrap() else {
             panic!("missing help for {name}")
         };
-        assert!(text.contains("Reference:"), "{name}: {text}");
+        assert!(text.lines().count() >= 3, "{name}: {text}");
         assert!(!text.contains('\r') && !text.contains('\u{1a}'));
         assert_eq!(editor.prompt(), "Command");
         assert_eq!(editor.status(), format!("Help for {name}"));
@@ -41,7 +41,7 @@ fn unknown_help_keeps_the_query_active_and_a_valid_topic_recovers() {
     let Effect::Report(text) = editor.submit(" circle ").unwrap() else {
         panic!("circle page")
     };
-    assert!(text.contains("center point and radius"));
+    assert!(text.starts_with("CIRCLE - draw a circle\n"));
     assert!(text.contains("3P") && text.contains("2P") && text.contains("diameter"));
     assert_eq!(editor.prompt(), "Command");
 }
